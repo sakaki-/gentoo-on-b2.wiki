@@ -39,7 +39,7 @@ The write should complete very quickly (certainly less than 30 seconds or so). R
 
 Begin with your B2 powered off and the power cable removed. Insert the USB key into either of the USB slots on the back of the B2, and make sure the other USB slot is unoccupied. Then, *while holding down the button on the back of the B2*, apply power (insert the power cable). After five seconds or so, release the button. If all is well, the B2 should boot the kernel off of the USB key (rather than the internal drive), and then run [this simple init](https://github.com/sakaki-/gentoo-on-b2/blob/master/utils/b2_blinktest_init) from the enclosed initramfs. If your key is compatible, this process should complete within 20 seconds or so from power on.
 
-If, after 20 seconds since powering on are up, you see the B2's front LED displaying the following sequence:
+If, 20 seconds after powering up, you see the B2's front LED displaying the following sequence:
 
 1. lit (solid on) for 2 seconds; then
 1. rapidly blinking (5Hz or so) for 2 seconds; then
