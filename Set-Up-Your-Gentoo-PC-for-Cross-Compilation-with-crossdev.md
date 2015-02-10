@@ -94,7 +94,7 @@ gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
 ```
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 ```
-gentoo_pc ~ # crossdev --stable powerpc-e300c3-linux-gnu
+gentoo_pc ~ # crossdev --stable --target powerpc-e300c3-linux-gnu
 ```
 It may complain about `/usr/local/portage/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
 
