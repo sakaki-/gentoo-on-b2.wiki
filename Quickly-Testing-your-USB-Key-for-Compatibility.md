@@ -8,6 +8,8 @@ To get around this, I have provided a small test image with this release, which 
 
 Running this test does not harm any software or data you have installed on the B2's main hard drive.
 
+> For avoidance of doubt: this image contains B2-specific code and, as such, will _not_ work on the Excito B3.
+
 ## Downloading and Writing the Test Image
 
 On your Linux box, issue:
