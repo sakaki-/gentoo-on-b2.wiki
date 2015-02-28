@@ -13,7 +13,11 @@ So, let's say you wanted 3.18.2, the version used in the current live USB image.
 gentoo_pc ~ # ARCH="ppc" powerpc-e300c3-linux-gnu-emerge --ask --verbose \
   --nodeps =sys-kernel/gentoo-b2-sources-3.18.2
 ```
-This may take some time to complete, depending on the speed of your network connection. Now, go into the source directory (`crossdev` automatically keeps things separate from your normal sysroot, to avoid pollution):
+This may take some time to complete, depending on the speed of your network connection.
+
+> Note also that while this particular kernel version's ebuild (3.18.2) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`),
+
+Now, go into the source directory (`crossdev` automatically keeps things separate from your normal sysroot, to avoid pollution):
 ```
 gentoo_pc ~ #  cd /usr/powerpc-e300c3-linux-gnu/usr/src/linux-3.18.2-gentoo
 ```
