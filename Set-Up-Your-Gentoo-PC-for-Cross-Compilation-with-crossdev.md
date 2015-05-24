@@ -63,7 +63,7 @@ This will take a little time to run.
 
 Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have overlays available when cross-emerging. To do so, issue:
 
-    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage-crossdev /usr/local/portage"' >> /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
+    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage /usr/local/portage-crossdev"' >> /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
 
 and you're done!
 
