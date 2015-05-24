@@ -60,6 +60,8 @@ Next, let `crossdev` build a cross-toolchain for our target architecture, using 
 
 This will take a little time to run.
 
+> Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
+
 Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC!
 
 ## Next Steps
