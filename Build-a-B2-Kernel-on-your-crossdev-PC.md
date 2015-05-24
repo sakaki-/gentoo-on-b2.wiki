@@ -10,12 +10,13 @@ First, we need to download some kernel sources, that have been appropriately pat
 
 So, let's say you wanted 4.0.4, the version used in the current live USB image. You should issue the following to pull down the sources (note we use `--nodeps` here; we don't actually want to cross-emerge the `perl` etc. tools that'll be used to patch the sources, as you already have them in your native architecture (`amd64` or whatever) and they'll be called from there):
 ```
-gentoo_pc ~ # ARCH="ppc" powerpc-e300c3-linux-gnu-emerge --ask --verbose \
-  --nodeps =sys-kernel/gentoo-b2-sources-4.0.4
+gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" ARCH="ppc" powerpc-e300c3-linux-gnu-emerge --ask --verbose --nodeps =sys-kernel/gentoo-b2-sources-4.0.4
 ```
 This may take some time to complete, depending on the speed of your network connection.
 
-> Note also that while this particular kernel version's ebuild (4.0.4) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`),
+> Note also that while this particular kernel version's ebuild (4.0.4) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`).
+
+> Incidentally, the use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
 Now, go into the source directory (`crossdev` automatically keeps things separate from your normal sysroot, to avoid pollution):
 ```
