@@ -56,7 +56,7 @@ Then, install `crossdev`, and `dosfstools`, if you don't already have them:
 
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 
-    gentoo_pc ~ # PORTDIR="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu
+    gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu
 
 This will take a little time to run.
 
