@@ -50,6 +50,8 @@ Now we can install the cross-toolchain itself. Since `crossdev` uses the first o
     gentoo_pc ~ # mkdir -p /usr/local/portage-crossdev/profiles 
     gentoo_pc ~ # echo local-crossdev > /usr/local/portage-crossdev/profiles/repo_name
     gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage /usr/local/portage-crossdev"' >> /etc/portage/make.conf
+    gentoo_pc ~ # mkdir -p /usr/local/portage/metadata
+    gentoo_pc ~ # echo "masters = gentoo" >> /usr/local/portage/metadata/layout.conf
 
 Then, install `crossdev`, and `dosfstools`, if you don't already have them:
 
