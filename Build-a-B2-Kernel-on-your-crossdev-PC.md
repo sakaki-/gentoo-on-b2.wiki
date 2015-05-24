@@ -14,7 +14,7 @@ gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" ARCH="ppc" powerpc-e
 ```
 This may take some time to complete, depending on the speed of your network connection.
 
-> Note also that while this particular kernel version's ebuild (4.0.4) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`).
+> Note also that while this particular kernel version's ebuild (4.0.4) _was_ in the `gentoo-b2-sources` repository at the time of writing, it may have been replaced by the time you read this. In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-b2-sources`).
 
 > Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
