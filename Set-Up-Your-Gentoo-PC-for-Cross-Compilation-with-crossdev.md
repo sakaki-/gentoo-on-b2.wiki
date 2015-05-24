@@ -8,45 +8,36 @@ It isn't hard to set up - all the steps you'll need are provided in this guide.
 
 ## Installing layman and the gentoo-b2 Repository
 
-If you haven't yet done so, set up the [`layman`](https://wiki.gentoo.org/wiki/Layman) tool on your PC (this will allow you to install my [custom Gentoo overlay](https://github.com/sakaki-/gentoo-b2-overlay) for the B2).
+As of version >=2.2.16 of Portage, my [custom Gentoo overlay](https://github.com/sakaki-/gentoo-b2-overlay) for the B2 is best installed via the new [plug-in sync system](https://wiki.gentoo.org/wiki/Project:Portage/Sync).
 
-To install `layman`, issue:
+If you haven't already installed **git**(1), do so first:
 
-    gentoo_pc ~ # emerge --ask --verbose app-portage/layman
-    gentoo_pc ~ # echo 'source "/var/lib/layman/make.conf"' >> /etc/portage/make.conf
+    gentoo_pc ~ # emerge --ask --verbose dev-vcs/git
 
-Make sure the `git` USE flag is set for the **app-portage/layman** package (it should be by default).
+Next, create a custom `/etc/portage/repos.conf` entry for the [**gentoo-b2**](https://github.com/sakaki-/gentoo-b2-overlay) overlay, so Portage knows what to do. Make sure that `/etc/portage/repos.conf` exists, and is a directory. Then, fire up your favourite editor:
 
-Next, create a custom layman entry for the [**gentoo-b2**](https://github.com/sakaki-/gentoo-b2-overlay) overlay, so **layman**(8) can find it on GitHub. Fire up your favourite editor:
-
-    gentoo_pc ~ # nano -w /etc/layman/overlays/gentoo-b2.xml
+    gentoo_pc ~ # nano -w /etc/portage/repos.conf/gentoo-b2.conf
 
 and put the following text in the file:
+```
+[gentoo-b2]
 
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE repositories SYSTEM "/dtd/repositories.dtd">
-    <repositories xmlns="" version="1.0">
-        <repo priority="50" quality="experimental" status="unofficial">
-    	    <name>gentoo-b2</name>
-    	    <description>Gentoo overlay for the Excito B2 miniserver.</description>
-    	    <homepage>https://github.com/sakaki-/gentoo-b2-overlay</homepage>
-    	    <owner>
-    		    <email>sakaki@deciban.com</email>
-    		    <name>sakaki</name>
-            </owner>
-    	    <source type="git">https://github.com/sakaki-/gentoo-b2-overlay.git</source>
-        </repo>
-    </repositories>
+# Gentoo overlay for the Excito B2 miniserver
+# Maintainer: sakaki (sakaki@deciban.com)
 
-
+location = /usr/local/portage/gentoo-b2
+sync-type = git
+sync-uri = https://github.com/sakaki-/gentoo-b2-overlay.git
+priority = 50
+auto-sync = yes
+```
 Then run:
 
-    gentoo_pc ~ # layman --sync-all
-    gentoo_pc ~ # layman --add="gentoo-b2"
+    gentoo_pc ~ # emaint sync --repo gentoo-b2
 
-If you are running on the stable branch by default, allow **~\<your-pc-arch\>** keyword files from this repository, e.g.:
+If you are running on the stable branch by default, allow **~\<your-pc-arch\>** keyword files from this repository. Make sure that `/etc/portage/package.accept_keywords` exists, and is a directory. Then issue: e.g.:
 
-    gentoo_pc ~ # echo '*/*::gentoo-b2 ~amd64' >> /etc/portage/package.accept_keywords
+    gentoo_pc ~ # echo '*/*::gentoo-b2 ~amd64' >> /etc/portage/package.accept_keywords/gentoo-b2-repo
 
 You should now be able to install packages from this repository on your PC! Do so now, to install the `buildkernel-b2` tool:
 
@@ -54,57 +45,26 @@ You should now be able to install packages from this repository on your PC! Do s
 
 ## Creating the Cross-Compilation Toolchain
 
-Now we can install the cross-toolchain itself. Since `crossdev` uses the first overlay it finds as home, you should start by issuing the following, to avoid confusing [layman](https://wiki.gentoo.org/wiki/Layman):
-```
-gentoo_pc ~ # mdkir /usr/local/portage
-gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage $PORTDIR_OVERLAY"' >> \
-  /etc/portage/make.conf
-```
+Now we can install the cross-toolchain itself. Since `crossdev` uses the first overlay it finds as home, you should start by setting up a custom location for it to use, as suggested [here](https://wiki.gentoo.org/wiki/Overlay#Using_crossdev). So, issue:
 
-Next, if you haven't already done so, convert the relevant /etc/portage files (`package.accept_keywords` etc.) to directories. You can run the following script to do this automatically (credit: [MobileAPES](http://www.mobileapes.com/gentoo/crossdev)):
-```
-#!/bin/bash
-PROFILE_DIR="/etc/portage"
+    gentoo_pc ~ # mkdir -p /usr/local/portage-crossdev/profiles 
+    gentoo_pc ~ # echo local-crossdev > /usr/local/portage-crossdev/profiles/repo_name
+    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage-crossdev /usr/local/portage"' >> /etc/portage/make.conf
 
-if [ ! -e ${PROFILE_DIR} ]; then
-    mkdir ${PROFILE_DIR};
-fi;
-
-MYCHOST=$(gcc-config -c | sed -e 's/\-[0-9]*\.[0-9\.]*.*$//g')
-
-for PACK_DIR in package.keywords package.use package.unmask package.mask \
-    package.license package.accept_keywords; do
-    CUR_DIR="${PROFILE_DIR}/${PACK_DIR}"
-    if [ ! -e ${CUR_DIR} ]; then
-        mkdir ${CUR_DIR}
-    fi
-
-    if [ -e ${CUR_DIR} -a ! -d ${CUR_DIR} ]; then
-        mv ${CUR_DIR} ${CUR_DIR}.moving
-        mkdir ${CUR_DIR}
-        mv ${CUR_DIR}.moving ${CUR_DIR}/${MYCHOST}
-    fi
-done
-
-echo "Completed!"
-```
 Then, install `crossdev`, and `dosfstools`, if you don't already have them:
-```
-gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
-```
+
+    gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
+
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
-```
-gentoo_pc ~ # crossdev --stable --target powerpc-e300c3-linux-gnu
-```
-It may complain about `/usr/local/portage/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
+
+    gentoo_pc ~ # crossdev --stable --target powerpc-e300c3-linux-gnu
+
+This will take a little time to run.
 
 Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have overlays available when cross-emerging. To do so, issue:
-```
-gentoo_pc ~ # echo 'source "/var/lib/layman/make.conf"' >> \
-  /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
-gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage $PORTDIR_OVERLAY"' >> \
-  /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
-```
+
+    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage-crossdev /usr/local/portage"' >> /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
+
 and you're done!
 
 ## Next Steps
