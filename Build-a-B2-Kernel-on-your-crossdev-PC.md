@@ -2,7 +2,7 @@ Build a kernel for your B2 in minutes, using your `crossdev` PC!
 
 ## Prerequisites
 
-This guide assumes that you have already set up `layman`, `crossdev` and the [gentoo-b2](https://github.com/sakaki-/gentoo-b2-overlay) overlay on your PC, per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
+This guide assumes that you have already set up `crossdev` and the [gentoo-b2](https://github.com/sakaki-/gentoo-b2-overlay) overlay on your PC, per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
 
 ## Building a B2-Compatible Kernel
 
