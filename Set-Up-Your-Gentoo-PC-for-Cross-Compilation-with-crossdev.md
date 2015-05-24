@@ -6,7 +6,7 @@ If you have a PC running Gentoo Linux, you can easily set it up for cross-compil
 
 It isn't hard to set up - all the steps you'll need are provided in this guide.
 
-## Installing layman and the gentoo-b2 Repository
+## Installing the gentoo-b2 Repository
 
 As of version >=2.2.16 of Portage, my [custom Gentoo overlay](https://github.com/sakaki-/gentoo-b2-overlay) for the B2 is best installed via the new [plug-in sync system](https://wiki.gentoo.org/wiki/Project:Portage/Sync).
 
