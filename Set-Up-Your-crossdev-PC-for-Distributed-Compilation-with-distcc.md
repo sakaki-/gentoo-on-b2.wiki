@@ -2,7 +2,7 @@ Let the B2 use your PC's `crossdev` remotely, via [`distcc`](https://code.google
 
 ## Prerequisites
 
-This guide assumes that you have already set up `layman`, `crossdev` and the [gentoo-b2](https://github.com/sakaki-/gentoo-b2-overlay) overlay on your PC, per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
+This guide assumes that you have already set up `crossdev` and the [gentoo-b2](https://github.com/sakaki-/gentoo-b2-overlay) overlay on your PC, per [[these instructions|Set Up Your Gentoo PC for Cross-Compilation with crossdev]]. So, if you haven't yet, please do this first, before proceeding.
 
 It would also be sensible to try [[building a B2-compatible kernel on your PC|Build a B2 Kernel on your crossdev PC]] beforehand, to make sure that everything really is working correctly.
 
