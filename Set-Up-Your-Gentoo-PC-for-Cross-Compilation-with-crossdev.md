@@ -58,7 +58,7 @@ Next, let `crossdev` build a cross-toolchain for our target architecture, using 
 
     gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu
 
-This will take a little time to run.
+It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
 
 > Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
