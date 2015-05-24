@@ -62,7 +62,9 @@ It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not exi
 
 > Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
-Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC!
+Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging. Issue:
+
+    gentoo_pc ~ # ln -s /etc/portage/repos.conf /usr/powerpc-e300c3-linux-gnu/etc/portage/repos.conf
 
 ## Next Steps
 
