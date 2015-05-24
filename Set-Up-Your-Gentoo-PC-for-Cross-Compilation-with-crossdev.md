@@ -49,9 +49,6 @@ Now we can install the cross-toolchain itself. Since `crossdev` uses the first o
 
     gentoo_pc ~ # mkdir -p /usr/local/portage-crossdev/profiles 
     gentoo_pc ~ # echo local-crossdev > /usr/local/portage-crossdev/profiles/repo_name
-    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage /usr/local/portage-crossdev"' >> /etc/portage/make.conf
-    gentoo_pc ~ # mkdir -p /usr/local/portage/metadata
-    gentoo_pc ~ # echo "masters = gentoo" >> /usr/local/portage/metadata/layout.conf
 
 Then, install `crossdev`, and `dosfstools`, if you don't already have them:
 
@@ -59,15 +56,11 @@ Then, install `crossdev`, and `dosfstools`, if you don't already have them:
 
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 
-    gentoo_pc ~ # crossdev --stable --target powerpc-e300c3-linux-gnu
+    gentoo_pc ~ # PORTDIR="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu
 
 This will take a little time to run.
 
-Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have overlays available when cross-emerging. To do so, issue:
-
-    gentoo_pc ~ # echo 'PORTDIR_OVERLAY="/usr/local/portage /usr/local/portage-crossdev"' >> /usr/powerpc-e300c3-linux-gnu/etc/portage/make.conf
-
-and you're done!
+Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC!
 
 ## Next Steps
 
