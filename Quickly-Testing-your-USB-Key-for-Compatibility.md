@@ -14,8 +14,8 @@ Running this test does not harm any software or data you have installed on the B
 
 On your Linux box, issue:
 ```
-# wget -c https://github.com/sakaki-/gentoo-on-b2/releases/download/1.0.0/blinktestimg.xz
-# wget -c https://github.com/sakaki-/gentoo-on-b2/releases/download/1.0.0/blinktestimg.xz.asc
+# wget -c https://github.com/sakaki-/gentoo-on-b2/releases/download/1.2.0/blinktestimg.xz
+# wget -c https://github.com/sakaki-/gentoo-on-b2/releases/download/1.2.0/blinktestimg.xz.asc
 ```
 to fetch the compressed disk image file (it is only 3.2MiB) and its signature.
 
