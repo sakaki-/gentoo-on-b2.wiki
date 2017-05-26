@@ -45,22 +45,38 @@ You should now be able to install packages from this repository on your PC! Do s
 
 ## Creating the Cross-Compilation Toolchain
 
-Now we can install the cross-toolchain itself. Since `crossdev` uses the first overlay it finds as home, you should start by setting up a custom location for it to use, as suggested [here](https://wiki.gentoo.org/wiki/Overlay#Using_crossdev). So, issue:
+If you haven't already done so, begin by emerging `crossdev` and `dosfstools` on your PC:
+```console
+gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
+```
 
-    gentoo_pc ~ # mkdir -p /usr/local/portage-crossdev/profiles 
-    gentoo_pc ~ # echo local-crossdev > /usr/local/portage-crossdev/profiles/repo_name
+Next, since in the absence of any specific instructions `crossdev` [will use](https://wiki.gentoo.org/wiki/Overlay/Local_overlay#Crossdev) the lowest priority overlay it finds in `/etc/portage/repos.conf/` as home (almost certainly _not_ what you want!), we need to set up an overlay specifically for `crossdev`'s use (this only needs to be done once). Issue:
+```console
+gentoo_pc ~ # mkdir -pv /usr/local/portage-crossdev/{profiles,metadata}
+gentoo_pc ~ # echo 'crossdev' > /usr/local/portage-crossdev/profiles/repo_name
+gentoo_pc ~ # echo 'masters = gentoo' > /usr/local/portage-crossdev/metadata/layout.conf
+gentoo_pc ~ # chown -R portage:portage /usr/local/portage-crossdev 
+```
+If your main Portage tree does not use checksummed manifests (and for avoidance of doubt, this will **not** apply to most users, who should therefore skip this step), you'll also need to issue:
+```console
+gentoo_pc ~ # echo 'thin-manifests = true' >> /usr/local/portage-crossdev/metadata/layout.conf
+```
 
-Then, install `crossdev`, and `dosfstools`, if you don't already have them:
+Next, create the file `/etc/portage/repos.conf/crossdev.conf` and edit it to contain the following text:
+```ini
+[crossdev]
 
-    gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
+location = /usr/local/portage-crossdev
+priority = 10
+masters = gentoo
+auto-sync = no
+```
 
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 
-    gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu --genv "EXTRA_ECONF=--disable-libstdc++-v3"
+    gentoo_pc ~ # crossdev --stable --target powerpc-e300c3-linux-gnu --genv "EXTRA_ECONF=--disable-libstdc++-v3"
 
 It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
-
-> Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
 > Note: the use of `--genv "EXTRA_ECONF=--disable-libstdc++-v3"` is a workaround, as discussed in Gentoo [bug 582002](https://bugs.gentoo.org/582002); note that it will cause a number of `Invalid atom` warnings to be printed, but the build should complete.
 
