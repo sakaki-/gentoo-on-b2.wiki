@@ -56,11 +56,13 @@ Then, install `crossdev`, and `dosfstools`, if you don't already have them:
 
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 
-    gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu
+    gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" crossdev --stable --target powerpc-e300c3-linux-gnu --genv "EXTRA_ECONF=--disable-libstdc++-v3"
 
 It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
 
 > Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
+
+> Note: the use of `--genv "EXTRA_ECONF=--disable-libstdc++-v3"` is a workaround, as discussed in Gentoo [bug 582002](https://bugs.gentoo.org/582002); note that it will cause a number of `Invalid atom` warnings to be printed, but the build should complete.
 
 Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging. Issue:
 
