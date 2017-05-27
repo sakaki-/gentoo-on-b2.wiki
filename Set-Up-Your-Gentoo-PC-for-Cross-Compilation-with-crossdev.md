@@ -78,7 +78,7 @@ Next, let `crossdev` build a cross-toolchain for our target architecture, using 
 
 It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
 
-> Note: the use of `--genv "EXTRA_ECONF=--disable-libstdc++-v3"` is a workaround, as discussed in Gentoo [bug 582002](https://bugs.gentoo.org/582002).
+> Note: the use of `--genv 'EXTRA_ECONF="--disable-libstdc++-v3"'` is a workaround, as discussed in Gentoo [bug 582002](https://bugs.gentoo.org/582002).
 
 Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging. Issue:
 
