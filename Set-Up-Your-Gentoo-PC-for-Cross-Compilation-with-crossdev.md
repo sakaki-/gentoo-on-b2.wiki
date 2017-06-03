@@ -80,9 +80,11 @@ It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not exi
 
 > Note: the use of `--genv 'EXTRA_ECONF="--disable-libstdc++-v3"'` is a workaround, as discussed in Gentoo [bug 582002](https://bugs.gentoo.org/582002).
 
-Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging. Issue:
+Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging, and that you have an appropriate profile in place. Issue:
 
     gentoo_pc ~ # ln -s /etc/portage/repos.conf /usr/powerpc-e300c3-linux-gnu/etc/portage/repos.conf
+    gentoo_pc ~ # rm -f /usr/powerpc-e300c3-linux-gnu/etc/portage/make.profile
+    gentoo_pc ~ # ln -s /usr/portage/profiles/default/linux/powerpc/ppc32/13.0 /usr/powerpc-e300c3-linux-gnu/etc/portage/make.profile
 
 ## Next Steps
 
