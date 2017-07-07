@@ -12,9 +12,11 @@ In what follows, I'm going to assume your PC is at the fixed address **192.168.1
 
 First, tell `distcc` where the server is; edit the file `/etc/distcc/hosts` (on the B2) and append the (uncommented) line:
 ```
-192.168.1.116,cpp,lzo
+192.168.1.116/10,cpp,lzo
 ```
 > Note - you can of course set up multiple servers here, but that's beyond the scope of this short guide; see the [`distcc` homepage](https://code.google.com/p/distcc/) for further details. Note also that with a slow system like the B2, I would **not** recommend adding `localhost` to the hosts list. The B2 will fall back to local compilation where necessary in any event.
+
+> Note - the `/10` is nothing to do with the IP address (confusingly); it is the maximum number of simultaneous jobs to send to that server (here, 10). The default is 4 if unspecified. Adjust to suit your particular `distcc` server's capabilities.
 
 Next, edit the file `/etc/portage/make.conf` (on the B2), and uncomment the following line, thus:
 ```
